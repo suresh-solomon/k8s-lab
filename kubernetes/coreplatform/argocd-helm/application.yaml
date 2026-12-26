@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo-demo
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://stefanprodan.github.io/podinfo
+      chart: podinfo
+      targetRevision: 6.7.1
+      helm:
+        releaseName: podinfo-demo
+        valueFiles:
+          - $values/coreplatform/argocd-helm/values.yaml
+    - repoURL: https://github.com/suresh-solomon/k8s-lab.git
+      targetRevision: HEAD
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: podinfo-demo
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
