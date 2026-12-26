@@ -13,6 +13,7 @@ spec:
         releaseName: argocd
         valueFiles:
           - $values/argocd-helm/coreplatform/values.yaml
+          - $values/argocd-helm/coreplatform/values-customizations.yaml
     - repoURL: https://github.com/suresh-solomon/k8s-lab.git
       targetRevision: main
       ref: values
