@@ -1,3 +1,6 @@
 replicaCount: 1
 service:
   type: ClusterIP
+server:
+  insecure: true
+  

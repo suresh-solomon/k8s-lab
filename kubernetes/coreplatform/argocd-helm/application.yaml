@@ -1,16 +1,16 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argo-cd
+  name: argocd
   namespace: argocd
 spec:
   project: platform-components
   sources:
     - repoURL: https://argoproj.github.io/argo-helm
       chart: argo-cd
-      targetRevision: 4.1.0
+      targetRevision: 6.4.0
       helm:
-        releaseName: argo-cd
+        releaseName: argocd
         valueFiles:
           - $values/kubernetes/coreplatform/argocd-helm/values.yaml
     - repoURL: https://github.com/suresh-solomon/k8s-lab.git
