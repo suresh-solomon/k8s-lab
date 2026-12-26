@@ -13,8 +13,6 @@ server:
     hosts:
       - argocd.k8s.lab
     https: false
-    annotations:
-      nginx.ingress.kubernetes.io/backend-protocol: HTTP
 
 configs:
   params:
