@@ -12,7 +12,7 @@ spec:
       helm:
         releaseName: podinfo-demo
         valueFiles:
-          - $values/coreplatform/argocd-helm/values.yaml
+          - kubernetes/coreplatform/argocd-helm/values.yaml
     - repoURL: https://github.com/suresh-solomon/k8s-lab.git
       targetRevision: HEAD
       ref: values
