@@ -3,4 +3,4 @@ repoURL: https://github.com/suresh-solomon/k8s-lab.git
 revision: main
 sourcePath: kubernetes/coreplatform/cert-manager
 namespace: cert-manager
-pluginName: jsonnet-helm-with-crds
+pluginName: jsonnet-helm-with-crds-v1.0
