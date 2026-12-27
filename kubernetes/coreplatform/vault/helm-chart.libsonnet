@@ -1,4 +1,4 @@
-local chart = import '../../libs/vault/vv0.35.0/Chart.libsonnet';
+local chart = import '../../libs/vault/v0.35.0/Chart.libsonnet';
 local p = import '../params.libsonnet';
 local overrides = import 'overrides.libsonnet';
 
