@@ -39,6 +39,12 @@ spec:
       syncPolicy:
         syncOptions:
           - CreateNamespace=true
+
+  templatePatch: |
+    spec:
+      syncPolicy:
+        {{- if .autoSync }}
         automated:
           prune: false
           selfHeal: true
+        {{- end }}

@@ -4,3 +4,4 @@ revision: main
 sourcePath: kubernetes/coreplatform/vault
 namespace: vault
 pluginName: jsonnet-helm-with-crds-v1.0
+autoSync: false

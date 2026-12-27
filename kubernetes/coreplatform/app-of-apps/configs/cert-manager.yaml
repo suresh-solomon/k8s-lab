@@ -4,3 +4,4 @@ revision: main
 sourcePath: kubernetes/coreplatform/cert-manager
 namespace: cert-manager
 pluginName: jsonnet-helm-with-crds-v1.0
+autoSync: true
