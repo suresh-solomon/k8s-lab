@@ -18,5 +18,6 @@
       automountServiceAccountToken: true,
       annotations: {},
     },
+    installCRDs: true,
   },
 }

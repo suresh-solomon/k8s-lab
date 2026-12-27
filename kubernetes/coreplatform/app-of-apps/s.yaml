@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: coreplatform
+  namespace: argocd
+
+spec:
+  project: cluster-app-of-apps
+
+  source:
+    repoURL: https://github.com/suresh-solomon/k8s-lab.git
+    targetRevision: main
+    path: kubernetes/coreplatform/app-of-apps/apps
+
+    directory:
+      recurse: false
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
