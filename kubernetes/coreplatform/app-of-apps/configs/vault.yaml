@@ -2,7 +2,7 @@ name: vault
 project: cluster-app-of-apps
 repoURL: https://github.com/suresh-solomon/k8s-lab.git
 revision: main
-destinationServer: https://192.168.100.200:6443
+destinationServer: https://kubernetes.default.svc
 sourcePath: kubernetes/coreplatform/vault
 namespace: vault
 pluginName: jsonnet-helm-with-crds-v1.0

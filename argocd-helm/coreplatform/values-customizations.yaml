@@ -94,6 +94,14 @@ extraObjects:
               glob: "**/helm-chart.libsonnet"
 
 repoServer:
+  readinessProbe:
+    timeoutSeconds: 5
+  livenessProbe:
+    timeoutSeconds: 5
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
   serviceAccount:
     create: true
   volumeMounts:
@@ -128,7 +136,7 @@ repoServer:
     - name: jsonnet-helm-with-crds
       command:
         - /var/run/argocd/argocd-cmp-server
-      image: quay.io/argoproj/argocd:v2.9.0
+      image: quay.io/argoproj/argocd:v2.10.1
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -148,7 +156,7 @@ repoServer:
     - name: jsonnet-helm
       command:
         - /var/run/argocd/argocd-cmp-server
-      image: quay.io/argoproj/argocd:v2.9.0
+      image: quay.io/argoproj/argocd:v2.10.1
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
