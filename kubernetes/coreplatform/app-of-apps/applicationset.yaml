@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 
 metadata:
-  name: coreplatform
+  name: k3s1
   namespace: argocd
 
 spec:
@@ -16,14 +16,14 @@ spec:
         revision: main
 
         files:
-          - path: kubernetes/coreplatform/app-of-apps/configs/*.yaml
+          - path: kubernetes/k3s1/app-of-apps/configs/*.yaml
 
   template:
     metadata:
       name: '{{.name}}'
 
     spec:
-      project: cluster-app-of-apps
+      project: '{{.project}}'
 
       source:
         repoURL: '{{.repoURL}}'
@@ -33,7 +33,7 @@ spec:
           name: '{{.pluginName}}'
 
       destination:
-        server: https://kubernetes.default.svc
+        server: '{{.destinationServer}}'
         namespace: '{{.namespace}}'
 
       syncPolicy:
