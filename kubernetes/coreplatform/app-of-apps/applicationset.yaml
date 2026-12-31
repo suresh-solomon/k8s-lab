@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 
 metadata:
-  name: k3s1
+  name: coreplatform
   namespace: argocd
 
 spec:

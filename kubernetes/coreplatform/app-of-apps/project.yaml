@@ -16,7 +16,8 @@ spec:
   destinations:
     - namespace: '*'
       server: https://kubernetes.default.svc
-
+    - namespace: '*'
+      server: https://192.168.100.200:6443
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'

@@ -7,14 +7,3 @@ sourcePath: kubernetes/coreplatform/vault
 namespace: vault
 pluginName: jsonnet-helm-with-crds-v1.0
 autoSync: false
-
----
-name: vault-k3s1
-project: k3s1-apps
-repoURL: https://github.com/suresh-solomon/k8s-lab.git
-revision: main
-destinationServer: https://192.168.100.201:6443
-sourcePath: kubernetes/k3s1/vault
-namespace: vault
-pluginName: jsonnet-helm-with-crds-v1.0
-autoSync: false
