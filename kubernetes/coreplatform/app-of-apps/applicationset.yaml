@@ -16,7 +16,7 @@ spec:
         revision: main
 
         files:
-          - path: kubernetes/k3s1/app-of-apps/configs/*.yaml
+          - path: kubernetes/coreplatform/app-of-apps/configs/*.yaml
 
   template:
     metadata:
