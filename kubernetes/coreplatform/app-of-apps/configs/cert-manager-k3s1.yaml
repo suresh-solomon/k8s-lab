@@ -6,4 +6,4 @@ destinationServer: https://192.168.100.201:6443
 sourcePath: kubernetes/k3s1/cert-manager
 namespace: cert-manager
 pluginName: jsonnet-helm-with-crds-v1.0
-autoSync: true
+autoSync: false
