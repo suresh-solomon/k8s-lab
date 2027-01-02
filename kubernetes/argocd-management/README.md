@@ -9,6 +9,7 @@ Application.
 argocd-management/
   bootstrap.yaml
   clusters/
+    index.jsonnet
     coreplatform/
       applications.jsonnet
       projects.jsonnet
@@ -44,10 +45,11 @@ destination cluster, and each `applications.jsonnet` defines applications
 targeting it. AppProjects are resources in the **coreplatform Argo CD control
 plane** even when their destinations point to k3s1.
 
-To add a managed cluster, add both Jsonnet files under its `clusters/` folder
-and include their outputs in `rendered/main.jsonnet`. Use the cluster's exact
-registered Argo CD server URL in both its AppProject destinations and
-Application destinations.
+To add a managed cluster, add its Jsonnet files under `clusters/<cluster>/` and
+register its cluster definition, applications, and projects in
+`clusters/index.jsonnet`. The rendered resources and global user bindings both
+consume that registry. Use the cluster's exact registered Argo CD server URL
+in both its AppProject destinations and Application destinations.
 
 ## Global user bindings
 

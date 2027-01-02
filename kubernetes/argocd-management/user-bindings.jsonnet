@@ -1,11 +1,7 @@
 local projects = import '../libs/argocd-management/argocd-project.libsonnet';
-local managedClusters = [
-  import '../coreplatform/cluster.libsonnet',
-  import '../k3s1/cluster.libsonnet',
-  import '../k3s2/cluster.libsonnet',
-];
+local managedClusters = import 'clusters/index.jsonnet';
 
 std.flattenArrays([
-  projects.LocalUserBindings(cluster.name)
-  for cluster in managedClusters
+  projects.LocalUserBindings(managedCluster.cluster.name)
+  for managedCluster in managedClusters
 ])
