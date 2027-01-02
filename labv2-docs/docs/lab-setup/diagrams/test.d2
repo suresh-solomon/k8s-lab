@@ -1,0 +1,122 @@
+# Configure layout engine only (set theme in mkdocs.yml)
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+# Reusable style classes using built-in shapes
+classes: {
+  gateway: {
+    shape: hexagon
+    style: {
+      fill: "#e0f2fe"
+      stroke: "#0284c7"
+      stroke-width: 2
+      bold: true
+    }
+  }
+  k3s_node: {
+    shape: rectangle
+    style: {
+      fill: "#f0fdf4"
+      stroke: "#16a34a"
+      stroke-width: 2
+      border-radius: 6
+    }
+  }
+  vm_node: {
+    shape: rectangle
+    style: {
+      fill: "#f8fafc"
+      stroke: "#64748b"
+      border-radius: 6
+    }
+  }
+  platform_node: {
+    shape: cylinder
+    style: {
+      fill: "#fef3c7"
+      stroke: "#d97706"
+      stroke-width: 2
+    }
+  }
+}
+
+# External network
+internet: Internet {
+  shape: cloud
+  style: {
+    fill: "#f1f5f9"
+    stroke: "#475569"
+    stroke-width: 2
+  }
+}
+
+# Internal Hyper-V environment
+hyper_v_lab: Hyper-V lab network {
+  style: {
+    fill: "#ffffff"
+    stroke: "#94a3b8"
+    stroke-dash: 4
+    border-radius: 10
+    animated: false
+  }
+  jumpbox: "jumpbox\nGateway and network services" {
+    class: gateway
+    style: {
+        fill: "#16a34a" #"#ffffff"
+        stroke: "#16a34a" #"#94a3b8"
+        stroke-dash: 4
+        border-radius: 10
+        animated: false
+    }
+  }
+
+  coreplatform: "coreplatform\n k3s and ArgoCD master" {
+    class: platform_node
+  }
+  k3s1: "k3s1\n Remote k3s" {
+    class: k3s_node
+  }
+  k3s2: "k3s2\n Remote k3s" {
+    class: k3s_node
+  }
+  k3s3: "k3s3\n Remote k3s" {
+    class: k3s_node
+  }
+  vm01: "vm01\nGateway and network services" {
+    class: k3s_node
+  }
+  vm02: "vm02\nGateway and network services" {
+    class: k3s_node
+  }
+  vm03: "vm01\nGateway and network services" {
+    class: k3s_node
+  }
+
+
+  # Visible connections from jumpbox
+  jumpbox -> coreplatform
+  jumpbox -> k3s1
+
+  jumpbox -> k3s2
+  jumpbox -> k3s3
+  jumpbox -> vm01
+  jumpbox -> vm02
+  jumpbox -> vm03
+
+}
+
+
+
+# External-to-internal connection
+internet -> hyper_v_lab.jumpbox: "SSH / VPN" {
+  style: {
+    stroke: "#0284c7"
+    stroke-width: 2
+    animated: true
+  }
+}

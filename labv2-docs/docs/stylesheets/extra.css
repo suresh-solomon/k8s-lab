@@ -1,0 +1,13 @@
+/* Allow D2 diagrams to expand wider than the standard text column */
+.d2, .d2 svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Optional: Make wide diagrams break out to fill the viewport width */
+@media screen and (min-width: 76.25em) {
+  .d2 {
+    width: 125%;
+    margin-left: -12.5%;
+  }
+}
