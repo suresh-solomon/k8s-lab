@@ -1,6 +1,0 @@
-mkdocs-macros-plugin
-mkdocs-glightbox
-mkdocs-d2-plugin
-mkdocs-mermaid2-plugin
-diagrams
-mkdocs-panzoom-plugin
