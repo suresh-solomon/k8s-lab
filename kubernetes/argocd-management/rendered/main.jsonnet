@@ -14,7 +14,7 @@ local projectResources = [
       },
     },
   }
-  for project in coreplatformProjects + k3s1Projects
+  for project in coreplatformProjects + k3s1Projects + k3s2Projects
 ];
 
 local applicationResources = [
@@ -26,7 +26,7 @@ local applicationResources = [
       },
     },
   }
-  for application in coreplatformApplications + k3s1Applications
+  for application in coreplatformApplications + k3s1Applications + k3s2Applications
 ];
 
 projectResources + applicationResources

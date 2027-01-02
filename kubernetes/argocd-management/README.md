@@ -15,6 +15,9 @@ argocd-management/
     k3s1/
       applications.jsonnet
       projects.jsonnet
+    k3s2/
+      applications.jsonnet
+      projects.jsonnet
   rendered/
     main.jsonnet
   user-bindings.jsonnet
@@ -49,7 +52,8 @@ Application destinations.
 ## Global user bindings
 
 `user-bindings.jsonnet` renders global RBAC `g` policy strings for all configured
-cluster projects. It is intentionally not part of the Kubernetes resource bundle.
+cluster projects. Add each managed cluster to its `managedClusters` list. It is
+intentionally not part of the Kubernetes resource bundle.
 Merge its output into the Argo CD control plane's `argocd-rbac-cm` `policy.csv`
 through the configuration that manages the Argo CD installation. Local users
 must also be configured in Argo CD. Example identities in
