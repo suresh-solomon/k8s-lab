@@ -42,9 +42,10 @@ Use the exact server URL reported by `argocd cluster list`; it should match
 The generated AppProjects in
 `kubernetes/coreplatform/argocd-management/argocd-projects.jsonnet` allow
 `https://192.168.100.201:6443` as a destination. The generated `k3s1-cert-manager`
-Application uses the `coreplatform-platform` project, the source path
-`kubernetes/k3s1/cert-manager`, and the `cert-manager` namespace on k3s1. Automated
-sync is enabled for this Application.
+Application uses the `k3s1-platform` project, the source path
+`kubernetes/k3s1/cert-manager`, and the `cert-manager` namespace on k3s1. The root
+Application automatically applies this Application resource. The child Application's
+own sync policy controls when cert-manager workloads sync.
 
 The coreplatform root Application syncs the AppProjects before the child Application.
 After registering k3s1, push the configuration to `main`; no separate Application

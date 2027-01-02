@@ -16,11 +16,7 @@ local kube = import '../../libs/kube.libsonnet';
 [
   clustermgmt.JsonnetHelmApplicationWithCrds(p, 'cert-manager', 'cert-manager'),
   clustermgmt.JsonnetHelmApplicationWithCrds(p, 'vault', 'vault'),
-  clustermgmt.JsonnetHelmApplicationWithCrds(k3s1, 'cert-manager', 'cert-manager') {
-    spec+: {
-      project: p.name + '-platform',
-    },
-  },
+  clustermgmt.JsonnetHelmApplicationWithCrds(k3s1, 'cert-manager', 'cert-manager'),
   // clustermgmt.BaseClusterApp(p),
   //clustermgmt.ClusterApp(p),
   // clustermgmt.ClusterAppWithAutoSync(p),
