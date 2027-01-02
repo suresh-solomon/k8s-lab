@@ -7,4 +7,6 @@ local clusterManagement = import '../../../libs/argocd-management/cluster-argocd
 
 [
   clusterManagement.JsonnetHelmApplicationWithCrds(cluster, 'cert-manager', 'cert-manager'),
+  clusterManagement.JsonnetHelmApplicationWithCrds(cluster, 'vault', 'vault'),
 ]
+
