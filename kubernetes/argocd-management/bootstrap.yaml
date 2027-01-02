@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/suresh-solomon/k8s-lab.git
     targetRevision: main
-    path: kubernetes/coreplatform/argocd-management/gitops
+    path: kubernetes/argocd-management/rendered
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd

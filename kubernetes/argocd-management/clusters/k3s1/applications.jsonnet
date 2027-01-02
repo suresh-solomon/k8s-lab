@@ -1,0 +1,10 @@
+local coreplatform = import '../../../coreplatform/params.libsonnet';
+local cluster = (import '../../../k3s1/cluster.libsonnet') + {
+  repoURL: coreplatform.repoURL,
+  project: coreplatform.project,
+};
+local clusterManagement = import '../../../libs/argocd-management/cluster-argocd-application.libsonnet';
+
+[
+  clusterManagement.JsonnetHelmApplicationWithCrds(cluster, 'cert-manager', 'cert-manager'),
+]

@@ -22,11 +22,12 @@ also include the cluster name.
 
 The shared repository allowlist is `StandardSourceRepos` in
 [`argocd-project.libsonnet`](./argocd-project.libsonnet). The cluster-level
-[`argocd-projects.jsonnet`](../../coreplatform/argocd-management/argocd-projects.jsonnet)
-uses that list by default through its `clusterSettings`. A cluster can override it by
-changing `clusterSettings.sourceRepos` or extend it with additional URLs.
+project definitions under
+[`kubernetes/argocd-management/clusters/`](../../argocd-management/clusters/)
+use that list by default. A cluster can override it in its `projects.jsonnet` or
+extend it with additional URLs.
 
-Destinations are configured in `clusterSettings.destinations` at the cluster level.
+Destinations are configured in each cluster's `projects.jsonnet`.
 Set the server and namespace entries appropriate for that cluster; the example includes
 the in-cluster Argo CD server and the cluster's configured server.
 
@@ -70,31 +71,31 @@ user,viewer,example-viewer-user,-,-
 Each project gets `admin` and `viewer` roles, with policies scoped to applications in
 that project. Group rows populate each AppProject role's `groups`. User rows produce
 global RBAC `g` bindings for every generated project; render them with
-[`argocd-user-bindings.jsonnet`](../../coreplatform/argocd-management/argocd-user-bindings.jsonnet).
+[`user-bindings.jsonnet`](../../argocd-management/user-bindings.jsonnet).
 Those bindings must be merged into Argo CD's global `argocd-rbac-cm` `policy.csv`.
 Local accounts must also be configured in Argo CD. The `example-*` identities are
 placeholders; replace them with actual group claims and usernames.
 
 Render the cluster's AppProjects with
-[`argocd-projects.jsonnet`](../../coreplatform/argocd-management/argocd-projects.jsonnet).
+[`rendered/main.jsonnet`](../../argocd-management/rendered/main.jsonnet).
 For example, from the repository root:
 
 ```sh
-jsonnet kubernetes/coreplatform/argocd-management/argocd-projects.jsonnet
-jsonnet kubernetes/coreplatform/argocd-management/argocd-user-bindings.jsonnet
+jsonnet kubernetes/argocd-management/rendered/main.jsonnet
+jsonnet kubernetes/argocd-management/user-bindings.jsonnet
 ```
 
 To apply the generated AppProjects, make sure your current `kubectl` context is the
 intended cluster, then run this from the repository root:
 
 ```sh
-jsonnet --yaml-stream kubernetes/coreplatform/argocd-management/argocd-projects.jsonnet \
+jsonnet --yaml-stream kubernetes/argocd-management/rendered/main.jsonnet \
   | kubectl apply -f -
 ```
 
-This applies the AppProjects only. The generated local-user bindings still need to be
-merged into the global `argocd-rbac-cm` `policy.csv` and applied through the Argo CD
-configuration workflow.
+This applies all generated AppProjects and Applications. The generated local-user
+bindings still need to be merged into the global `argocd-rbac-cm` `policy.csv` and
+applied through the Argo CD configuration workflow.
 
 The CSV reader splits fields on literal commas and does not handle quoted commas.
 Keep field values comma-free. The cluster resource whitelist still uses a wildcard

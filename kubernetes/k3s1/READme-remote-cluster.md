@@ -40,17 +40,18 @@ Use the exact server URL reported by `argocd cluster list`; it should match
 ## Deploy cert-manager
 
 The generated AppProjects in
-`kubernetes/coreplatform/argocd-management/argocd-projects.jsonnet` allow
+`kubernetes/argocd-management/clusters/k3s1/projects.jsonnet` allow
 `https://192.168.100.201:6443` as a destination. The generated `k3s1-cert-manager`
 Application uses the `k3s1-platform` project, the source path
-`kubernetes/k3s1/cert-manager`, and the `cert-manager` namespace on k3s1. The root
-Application automatically applies this Application resource. The child Application's
-own sync policy controls when cert-manager workloads sync.
+`kubernetes/k3s1/cert-manager`, and the `cert-manager` namespace on k3s1. Its
+definition is in `kubernetes/argocd-management/clusters/k3s1/applications.jsonnet`.
+The root Application automatically applies this Application resource. The child
+Application's own sync policy controls when cert-manager workloads sync.
 
-The coreplatform root Application syncs the AppProjects before the child Application.
-After registering k3s1, push the configuration to `main`; no separate Application
-manifest needs to be applied. Confirm the root Application is healthy and
-`k3s1-cert-manager` appears in Argo CD.
+The root Application at `kubernetes/argocd-management/bootstrap.yaml` syncs the
+AppProjects before child Applications. After registering k3s1, push the configuration
+to `main`; no separate Application manifest needs to be applied. Confirm the root
+Application is healthy and `k3s1-cert-manager` appears in Argo CD.
 
 The `kubernetes/k3s1/cert-manager` directory contains the chart definition and
 overrides. Argo CD must have the `jsonnet-helm-with-crds` config-management plugin
