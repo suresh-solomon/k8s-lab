@@ -2,6 +2,9 @@ local coreplatformApplications = import '../clusters/coreplatform/applications.j
 local coreplatformProjects = import '../clusters/coreplatform/projects.jsonnet';
 local k3s1Applications = import '../clusters/k3s1/applications.jsonnet';
 local k3s1Projects = import '../clusters/k3s1/projects.jsonnet';
+local k3s2Applications = import '../clusters/k3s2/applications.jsonnet';
+local k3s2Projects = import '../clusters/k3s2/projects.jsonnet';
+
 
 local projectResources = [
   project {
