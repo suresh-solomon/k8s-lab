@@ -11,6 +11,7 @@ cluster, then create the root Application:
 
 ```sh
 kubectl apply -f kubernetes/coreplatform/argocd-management/bootstrap.yaml
+
 ```
 
 After bootstrap, Argo CD polls the repository and syncs changes automatically. A

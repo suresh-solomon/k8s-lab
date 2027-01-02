@@ -1,4 +1,8 @@
 local p = import '../params.libsonnet';
+local k3s1 = (import '../../k3s1/cluster.libsonnet') + {
+  repoURL: p.repoURL,
+  project: p.project,
+};
 local clustermgmt = import '../../libs/argocd-management/cluster-argocd-application.libsonnet';
 local kube = import '../../libs/kube.libsonnet';
 
@@ -12,6 +16,11 @@ local kube = import '../../libs/kube.libsonnet';
 [
   clustermgmt.JsonnetHelmApplicationWithCrds(p, 'cert-manager', 'cert-manager'),
   clustermgmt.JsonnetHelmApplicationWithCrds(p, 'vault', 'vault'),
+  clustermgmt.JsonnetHelmApplicationWithCrds(k3s1, 'cert-manager', 'cert-manager') {
+    spec+: {
+      project: p.name + '-platform',
+    },
+  },
   // clustermgmt.BaseClusterApp(p),
   //clustermgmt.ClusterApp(p),
   // clustermgmt.ClusterAppWithAutoSync(p),
@@ -25,4 +34,3 @@ local kube = import '../../libs/kube.libsonnet';
   //clustermgmt.JsonnetHelmApplicationCustomProj(p, 'cert-manager', 'cert-manager','projectxyz'), //arguments: ['cluster', 'name', 'namespace', 'project'],
 
 ]
-
