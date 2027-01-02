@@ -1,8 +1,6 @@
 local chart = import '../../libs/cert-manager/v1.14.4/Chart.libsonnet';
-local p = import '../params.libsonnet';
+local p = import '../params.libsonnet'; // nothing from here is used
 local overrides = import 'overrides.libsonnet';
-
-
 
 # Generate the Helm chart definition using params.
 # values.yaml combines the library defaults/customizations

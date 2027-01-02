@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+
+metadata:
+  name: coreplatform
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - git:
+        repoURL: https://github.com/suresh-solomon/k8s-lab.git
+        revision: main
+
+        files:
+          - path: kubernetes/coreplatform/app-of-apps/configs/*.yaml
+
+  template:
+    metadata:
+      name: '{{.name}}'
+
+    spec:
+      project: '{{.project}}'
+
+      source:
+        repoURL: '{{.repoURL}}'
+        targetRevision: '{{.revision}}'
+        path: '{{.sourcePath}}'
+        plugin:
+          name: '{{.pluginName}}'
+
+      destination:
+        server: '{{.destinationServer}}'
+        namespace: '{{.namespace}}'
+
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+
+  templatePatch: |
+    spec:
+      syncPolicy:
+        {{- if .autoSync }}
+        automated:
+          prune: false
+          selfHeal: true
+        {{- end }}
