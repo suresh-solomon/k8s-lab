@@ -10,6 +10,8 @@ local kube = import '../../libs/kube.libsonnet';
 //clustermgmt.ClusterApp(p)
 // Example only , only one application to be configured here.
 [
+  clustermgmt.JsonnetHelmApplicationWithCrds(p, 'cert-manager', 'cert-manager'),
+  clustermgmt.JsonnetHelmApplicationWithCrds(p, 'vault', 'vault'),
   // clustermgmt.BaseClusterApp(p),
   //clustermgmt.ClusterApp(p),
   // clustermgmt.ClusterAppWithAutoSync(p),
@@ -18,7 +20,7 @@ local kube = import '../../libs/kube.libsonnet';
   //clustermgmt.App(p, 'cert-manager', 'cert-manager'),
   //clustermgmt.AppWithAutoSync(p, 'cert-manager', 'cert-manager'),
   //clustermgmt.JsonnetHelmApplication(p, 'cert-manager', 'cert-manager'),
-  clustermgmt.JsonnetHelmApplicationWithCrds(p, 'cert-manager', 'cert-manager'),
+
   //clustermgmt.JsonnetHelmApplicationWithCrdsAutosync(p, 'cert-manager', 'cert-manager'),
   //clustermgmt.JsonnetHelmApplicationCustomProj(p, 'cert-manager', 'cert-manager','projectxyz'), //arguments: ['cluster', 'name', 'namespace', 'project'],
 

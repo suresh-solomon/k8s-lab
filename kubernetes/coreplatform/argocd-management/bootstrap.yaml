@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: coreplatform-argocd-management
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/suresh-solomon/k8s-lab.git
+    targetRevision: main
+    path: kubernetes/coreplatform/argocd-management/gitops
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,4 +1,5 @@
 // Constructor of ArgoCD manifest.
+local argocdProjects = import 'argocd-project.libsonnet';
 local argocd = import 'argocd.libsonnet';
 local globals = import 'globals.libsonnet';
 local kube = import 'kube.libsonnet';
@@ -21,14 +22,28 @@ local getBaseClusterAppPath(cluster) =
     'clusters/' + cluster.name;
 
 
-
-local isPlatformApplications(name, namespace) =
+local isPlatformNamespace(namespace) =
   // Platform namespaces use the platform Argo CD project.
   local platformNamespaces = [
     'cert-manager',
     'vault',
   ];
   std.member(platformNamespaces, namespace);
+
+local projectForNamespace(cluster, namespace) =
+  if !std.objectHas(cluster, 'project') then
+    'default'
+  else
+    local project =
+      if namespace == 'argocd' then
+        'argocd-management'
+      else if isPlatformNamespace(namespace) then
+        'platform'
+      else
+        cluster.project;
+    assert std.member([project.name for project in argocdProjects.Projects], project) :
+           'No standard AppProject named "' + project + '" is defined';
+    cluster.name + '-' + project;
 
 {
   // Human-readable reference for the constructors exported below.
@@ -61,13 +76,13 @@ local isPlatformApplications(name, namespace) =
       name: 'App',
       kind: 'Application',
       arguments: ['cluster', 'name', 'namespace'],
-      description: 'Creates a regular app Application, selecting the platform project for platform namespaces.',
+      description: 'Creates an app Application, selecting a cluster project from its destination namespace.',
     },
     {
       name: 'AppWithAutoSync',
       kind: 'Application',
       arguments: ['cluster', 'name', 'namespace'],
-      description: 'Creates a regular app Application with automated sync, pruning, and self-healing.',
+      description: 'Creates an app Application with automatic project selection and automated sync.',
     },
     {
       name: 'JsonnetHelmApplication',
@@ -105,13 +120,13 @@ local isPlatformApplications(name, namespace) =
     },
     spec+: {
       destination+: {
-        server: cluster.server, //'https://kubernetes.default.svc',
+        server: cluster.server,  //'https://kubernetes.default.svc',
         namespace: 'argocd',
       },
-      project: 'default',  //cluster.name,
+      project: projectForNamespace(cluster, 'argocd'),
       source: {
-        path: 'kubernetes/' + cluster.name + '/argocd-management/configs/' ,
-        repoURL: globals.gitrepossshkey.kubeApplicationsState,
+        path: 'kubernetes/' + cluster.name + '/argocd-management/configs/',
+        repoURL: cluster.repoURL,  // globals.gitrepossshkey.kubeApplicationsState,
         targetRevision: 'HEAD',
       },
       // syncPolicy: {
@@ -140,10 +155,10 @@ local isPlatformApplications(name, namespace) =
         name: 'in-cluster',
         namespace: 'argocd',
       },
-      project: 'default',  //cluster.name,
+      project: projectForNamespace(cluster, 'argocd'),
       source: {
-        path: 'kubernetes' +'/' + cluster.name + '/argocd-management/configs/', //getBaseClusterAppPath(cluster),
-        repoURL: 'git@ssh.dev.azure.com:v3/skf-digital-manufacturing/SKF-DP-WCM%20Infrastructure/k8s-cluster-configuration',
+        path: 'kubernetes' + '/' + cluster.name + '/argocd-management/configs/',  //getBaseClusterAppPath(cluster),
+        repoURL: cluster.repoURL,  //'git@ssh.dev.azure.com:v3/skf-digital-manufacturing/SKF-DP-WCM%20Infrastructure/k8s-cluster-configuration',
         targetRevision: 'HEAD',
       },
       syncPolicy: {
@@ -166,7 +181,7 @@ local isPlatformApplications(name, namespace) =
         [
           [
             {
-              server: cluster.server, //'https://kubernetes.default.svc',
+              server: cluster.server,  //'https://kubernetes.default.svc',
               namespace: 'argocd',
             },
           ],
@@ -182,19 +197,18 @@ local isPlatformApplications(name, namespace) =
     },
   },
 
-  // Application for a regular YAML/Jsonnet app directory. Platform namespaces
-  // use the platform project; other apps use the default project.
+  // Select an AppProject from the destination namespace and cluster default.
   App(cluster, name, namespace):: argocd.Application(cluster.name + '-' + name) {
     spec+: {
       destination+: {
-        name: cluster.nickname,
+        //name: cluster.nickname,
         server: cluster.server,
         namespace: namespace,
       },
-      project: if isPlatformApplications(name, namespace) then 'platform' else 'default',
+      project: projectForNamespace(cluster, namespace),
       source: {
         path: getApplicationPath(cluster, name),
-        repoURL: globals.gitrepossshkey.kubeApplicationsState,
+        repoURL: cluster.repoURL,  //globals.gitrepossshkey.kubeApplicationsState,
         targetRevision: 'HEAD',
       },
       syncPolicy: {
@@ -213,10 +227,10 @@ local isPlatformApplications(name, namespace) =
         //server: cluster.server,
         namespace: namespace,
       },
-      project: if isPlatformApplications(name, namespace) then 'platform' else 'default',
+      project: projectForNamespace(cluster, namespace),
       source: {
         path: getApplicationPath(cluster, name),
-        repoURL: globals.gitrepossshkey.kubeApplicationsState,
+        repoURL: cluster.repoURL,  //globals.gitrepossshkey.kubeApplicationsState,
         targetRevision: 'HEAD',
       },
       syncPolicy: {
@@ -233,7 +247,6 @@ local isPlatformApplications(name, namespace) =
   // App rendered with the jsonnet-helm Config Management Plugin.
   JsonnetHelmApplication(cluster, name, namespace):: $.App(cluster, name, namespace) {
     spec+: {
-      project: if isPlatformApplications(name, namespace) then 'platform' else 'default',
       source+: {
         plugin: {
           env: [
@@ -250,7 +263,6 @@ local isPlatformApplications(name, namespace) =
   // App rendered with the jsonnet-helm-with-crds plugin.
   JsonnetHelmApplicationWithCrds(cluster, name, namespace):: $.App(cluster, name, namespace) {
     spec+: {
-      project: if isPlatformApplications(name, namespace) then 'platform' else 'default',
       source+: {
         plugin: {
           env: [

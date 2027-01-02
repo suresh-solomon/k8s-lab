@@ -1,0 +1,9 @@
+type,role,subject,resource,action
+policy,admin,-,applications,*
+policy,admin,-,logs,get
+policy,viewer,-,applications,get
+policy,viewer,-,logs,get
+group,admin,example-admins,-,-
+group,viewer,example-viewers,-,-
+user,admin,example-admin-user,-,-
+user,viewer,example-viewer-user,-,-

@@ -1,0 +1,4 @@
+name,description
+platform,Argo CD project project001
+applications,Argo CD project projectxyz
+argocd-management,Argo CD project for cluster applications
